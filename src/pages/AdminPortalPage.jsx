@@ -99,7 +99,7 @@ export default function AdminPortalPage({
     }
   }, [orders]);
 
-  // Realtime listener for incoming patient orders & payments
+  // Realtime listener for incoming patient orders & consultation bookings
   useEffect(() => {
     const unsub = subscribeToRealtimeEvents((event) => {
       if (event.type === 'ORDER_CREATED' && event.payload) {
@@ -108,9 +108,44 @@ export default function AdminPortalPage({
           return [event.payload, ...prev];
         });
       }
+      if (event.type === 'BOOKING_CREATED' && event.payload) {
+        setBookings((prev) => {
+          if (prev.some((b) => b.bookingId === event.payload.bookingId)) return prev;
+          return [event.payload, ...prev];
+        });
+        setUsers((prev) => {
+          const cleanPhone = (event.payload.phone || '').replace(/[^0-9]/g, '');
+          if (!cleanPhone || prev.some((u) => (u.phone || '').replace(/[^0-9]/g, '') === cleanPhone)) {
+            return prev;
+          }
+          return [
+            {
+              id: 'pat-' + Date.now(),
+              name: event.payload.name,
+              phone: cleanPhone,
+              area: event.payload.area,
+              age: event.payload.age,
+              gender: event.payload.gender,
+              ordersCount: 1,
+              totalSpent: 0,
+              joinedDate: event.payload.date
+            },
+            ...prev
+          ];
+        });
+      }
     });
     return unsub;
   }, []);
+
+  // Direct patient consultation & diagnostic bookings
+  const [bookings, setBookings] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('drjerri_bookings') || '[]');
+    } catch {
+      return [];
+    }
+  });
 
   // Delivery riders list
   const deliveryFleet = [
@@ -1068,16 +1103,56 @@ export default function AdminPortalPage({
         {/* ========================================================= */}
         {/* TAB 5: USERS / PATIENT DIRECTORY */}
         {/* ========================================================= */}
+        {/* TAB 5: PATIENTS & CONSULTATION BOOKINGS DIRECTORY */}
+        {/* ========================================================= */}
         {activeTab === 'users' && (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-royal-dark font-display">
-                Registered Patients & Customer Directory
+                Patient Consultations &amp; Directory
               </h2>
               <p className="text-xs text-slate-500">
-                View all patient registrations, contact details, total orders placed, and order history.
+                Direct patient intake data submitted during doctor consultations &amp; diagnostic bookings.
               </p>
             </div>
+
+            {bookings.length > 0 && (
+              <div className="bg-white rounded-3xl p-5 border border-purple-100 shadow-sm overflow-x-auto space-y-3">
+                <h3 className="font-black text-sm text-royal-dark font-display">
+                  Recent Direct Doctor &amp; Diagnostic Bookings ({bookings.length})
+                </h3>
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-purple-50 text-royal-dark uppercase text-[10px] font-black border-y border-purple-100">
+                    <tr>
+                      <th className="py-2.5 px-3">Ref ID</th>
+                      <th className="py-2.5 px-3">Patient &amp; Age/Gender</th>
+                      <th className="py-2.5 px-3">Mobile</th>
+                      <th className="py-2.5 px-3">Area</th>
+                      <th className="py-2.5 px-3">Doctor / Diagnostic</th>
+                      <th className="py-2.5 px-3">Date &amp; Slot</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-purple-50">
+                    {bookings.map((b) => (
+                      <tr key={b.bookingId} className="hover:bg-purple-50/40">
+                        <td className="py-3 px-3 font-mono font-bold text-royal">{b.bookingId}</td>
+                        <td className="py-3 px-3">
+                          <span className="font-bold text-slate-800 block">{b.name}</span>
+                          <span className="text-[10px] text-slate-500">{b.age} yrs • {b.gender}</span>
+                        </td>
+                        <td className="py-3 px-3 font-mono font-bold text-royal">{b.phone}</td>
+                        <td className="py-3 px-3 text-slate-600">{b.area}</td>
+                        <td className="py-3 px-3 font-semibold text-slate-700">{b.service}</td>
+                        <td className="py-3 px-3 text-slate-600">
+                          <span className="font-bold block">{b.date}</span>
+                          <span className="text-[10px]">{b.timeSlot}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
 
             <div className="bg-white rounded-3xl p-5 border border-purple-100 shadow-sm overflow-x-auto">
               <table className="w-full text-left text-xs">
@@ -1086,9 +1161,8 @@ export default function AdminPortalPage({
                     <th className="py-3 px-3">Patient Name</th>
                     <th className="py-3 px-3">Mobile Contact</th>
                     <th className="py-3 px-3">Locality / Area</th>
-                    <th className="py-3 px-3">Orders Placed</th>
-                    <th className="py-3 px-3">Total Spend</th>
-                    <th className="py-3 px-3">Joined Date</th>
+                    <th className="py-3 px-3">Visits</th>
+                    <th className="py-3 px-3">Recorded Date</th>
                     <th className="py-3 px-3">Actions</th>
                   </tr>
                 </thead>
@@ -1105,13 +1179,12 @@ export default function AdminPortalPage({
                       </td>
                       <td className="py-3.5 px-3 font-mono font-bold text-royal">{user.phone}</td>
                       <td className="py-3.5 px-3 text-slate-600">{user.area}</td>
-                      <td className="py-3.5 px-3 font-bold text-slate-700">{user.ordersCount || 1} orders</td>
-                      <td className="py-3.5 px-3 font-mono font-black text-royal">₹{user.totalSpent || 450}</td>
+                      <td className="py-3.5 px-3 font-bold text-slate-700">{user.ordersCount || 1}</td>
                       <td className="py-3.5 px-3 text-slate-500 text-[11px]">{user.joinedDate || 'Recently'}</td>
                       <td className="py-3.5 px-3">
                         <div className="flex items-center gap-1.5">
                           <a
-                            href={`https://wa.me/91${user.phone}?text=Hello%20${encodeURIComponent(user.name)},%20greeting%20from%20Dr.%20Jerri%20Poly%20Clinic.`}
+                            href={`https://wa.me/91${user.phone}?text=Hello%20${encodeURIComponent(user.name)},%20greeting%20from%20Dr.%20Jerri%20Speciality%20Clinic.`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 flex items-center justify-center text-xs transition"

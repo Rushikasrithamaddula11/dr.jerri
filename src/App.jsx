@@ -12,7 +12,7 @@ import DiagnosticsPage from './pages/DiagnosticsPage';
 import ContactPage from './pages/ContactPage';
 import AdminPortalPage from './pages/AdminPortalPage';
 
-import { doctors, clinicalServices } from './data/clinicData';
+import { doctors } from './data/clinicData';
 
 export default function App() {
   // Page routing helper: only 'home' | 'doctors' | 'diagnostics' | 'contact' | 'admin' are active
@@ -92,94 +92,14 @@ export default function App() {
     });
   };
 
-  const allMedicines = useMemo(() => {
-    return [...customMedicines, ...medicinesList];
-  }, [customMedicines]);
-
   // Modals state
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState('');
-  
-  const [pharmacyModalOpen, setPharmacyModalOpen] = useState(false);
 
   const [flyerModalOpen, setFlyerModalOpen] = useState(false);
   const [flyerData, setFlyerData] = useState(null);
 
-  const [serviceDetailModalOpen, setServiceDetailModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState(null);
-
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Shopping Cart State
-  const [cart, setCart] = useState(() => {
-    try {
-      const saved = localStorage.getItem('drjerri_cart');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
-
-  // Realtime Logistics Tracker State
-  const [trackerModalOpen, setTrackerModalOpen] = useState(false);
-  const [activeOrder, setActiveOrder] = useState(() => {
-    try {
-      const orders = JSON.parse(localStorage.getItem('drjerri_orders') || '[]');
-      return orders.length > 0 ? orders[0] : null;
-    } catch {
-      return null;
-    }
-  });
-
-  // Sync cart to localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem('drjerri_cart', JSON.stringify(cart));
-    } catch {
-      // Ignore
-    }
-  }, [cart]);
-
-  // Cart actions
-  const handleAddToCart = (product) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
-        );
-      }
-      return [...prev, { ...product, qty: 1 }];
-    });
-  };
-
-  const handleUpdateQty = (productId, newQty) => {
-    if (newQty <= 0) {
-      handleRemoveFromCart(productId);
-      return;
-    }
-    setCart((prev) =>
-      prev.map((item) => (item.id === productId ? { ...item, qty: newQty } : item))
-    );
-  };
-
-  const handleRemoveFromCart = (productId) => {
-    setCart((prev) => prev.filter((item) => item.id !== productId));
-  };
-
-  const handleClearCart = () => {
-    setCart([]);
-  };
-
-  // Order Success -> Sets order and redirects to live logistics tracking
-  const handleOrderSuccess = (newOrder) => {
-    setActiveOrder(newOrder);
-    setCart([]);
-    setCartDrawerOpen(false);
-    handleNavigate('logistics');
-  };
 
   // Booking action handler
   const handleOpenBooking = (serviceName = 'General Consultation') => {
@@ -193,21 +113,10 @@ export default function App() {
     setBookingModalOpen(true);
   };
 
-  // Pharmacy order handler
-  const handleOpenPharmacy = () => {
-    setPharmacyModalOpen(true);
-  };
-
   // Flyer preview handler
   const handleViewFlyer = (image, title) => {
     setFlyerData({ image, title });
     setFlyerModalOpen(true);
-  };
-
-  // Service details handler
-  const handleSelectService = (service) => {
-    setSelectedService(service);
-    setServiceDetailModalOpen(true);
   };
 
   // Smooth scroll to doctor
@@ -220,7 +129,7 @@ export default function App() {
     }
   };
 
-  // Filtered lists based on search query
+  // Filtered doctors based on search query
   const filteredDoctors = useMemo(() => {
     if (!searchQuery.trim()) return doctors;
     const q = searchQuery.toLowerCase().trim();
@@ -232,20 +141,6 @@ export default function App() {
         d.treatments.some((t) => t.toLowerCase().includes(q))
     );
   }, [searchQuery]);
-
-  const filteredServices = useMemo(() => {
-    if (!searchQuery.trim()) return clinicalServices;
-    const q = searchQuery.toLowerCase().trim();
-    return clinicalServices.filter(
-      (s) =>
-        s.title.toLowerCase().includes(q) ||
-        s.shortDesc.toLowerCase().includes(q) ||
-        s.keywords.toLowerCase().includes(q) ||
-        s.highlights.some((h) => h.toLowerCase().includes(q))
-    );
-  }, [searchQuery]);
-
-  const cartCount = cart.reduce((acc, item) => acc + item.qty, 0);
 
   return (
     <div className="min-h-screen bg-white w-full overflow-x-hidden text-slate-800 flex flex-col justify-between">

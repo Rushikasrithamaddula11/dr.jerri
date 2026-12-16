@@ -4,8 +4,7 @@ import BrandLogo from './BrandLogo';
 
 export default function Footer({
   onBookClick,
-  onNavigate,
-  onOpenCart
+  onNavigate
 }) {
   const handleNav = (page) => {
     if (onNavigate) {
@@ -27,36 +26,28 @@ export default function Footer({
               onClick={() => handleNav('home')}
             />
             <p className="text-purple-300 text-xs leading-relaxed">
-              Multi-Speciality Clinic, Advanced Diagnostic Lab, Ultrasound Scanning, and 24/7 In-House Pharmacy & Online Medicine Store serving ECIL and South Kamala Nagar.
+              Speciality Clinic OPD &amp; Advanced Diagnostic Service (Lab Tests &amp; Ultrasound Scans) serving ECIL and South Kamala Nagar.
             </p>
             <div className="pt-1 flex flex-col gap-1.5">
               <span className="bg-purple-900/60 text-purple-200 border border-purple-700/60 px-3 py-1 rounded-full text-[11px] font-bold w-fit">
                 Healthy You Always
               </span>
               <span className="text-[11px] text-purple-300">
-                Secure Instant Payments: <strong className="text-white">PhonePe • GPay • Paytm • UPI</strong>
+                Active Services: <strong className="text-white">Clinic OPD • Diagnostic Service</strong>
               </span>
             </div>
           </div>
 
           {/* Core Multi-Page Navigation */}
           <div className="space-y-2.5">
-            <h4 className="text-white font-bold text-sm tracking-wide uppercase">Website Pages</h4>
+            <h4 className="text-white font-bold text-sm tracking-wide uppercase">Active Pages</h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button
-                  onClick={() => handleNav('store')}
-                  className="hover:text-white transition flex items-center gap-1.5 font-bold text-pink-300"
-                >
-                  <i className="fa-solid fa-store text-pink-400"></i> Online Medicine Store
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleNav('logistics')}
+                  onClick={() => handleNav('home')}
                   className="hover:text-white transition flex items-center gap-1.5 font-bold text-purple-200"
                 >
-                  <i className="fa-solid fa-truck-fast text-purple-400"></i> Realtime Logistics & Track
+                  <i className="fa-solid fa-hospital text-purple-400"></i> Clinic Home
                 </button>
               </li>
               <li>
@@ -70,17 +61,9 @@ export default function Footer({
               <li>
                 <button
                   onClick={() => handleNav('diagnostics')}
-                  className="hover:text-white transition flex items-center gap-1.5"
+                  className="hover:text-white transition flex items-center gap-1.5 font-bold text-emerald-300"
                 >
-                  <i className="fa-solid fa-microscope text-purple-400"></i> Diagnostics Lab & Scans
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleNav('services')}
-                  className="hover:text-white transition flex items-center gap-1.5"
-                >
-                  <i className="fa-solid fa-bottle-droplet text-purple-400"></i> Clinical Services (Saline & Injections)
+                  <i className="fa-solid fa-microscope text-emerald-400"></i> Diagnostic Service (Lab &amp; Scans)
                 </button>
               </li>
               <li>
@@ -88,7 +71,7 @@ export default function Footer({
                   onClick={() => handleNav('contact')}
                   className="hover:text-white transition flex items-center gap-1.5"
                 >
-                  <i className="fa-solid fa-location-dot text-purple-400"></i> Contact & Location
+                  <i className="fa-solid fa-location-dot text-purple-400"></i> Contact &amp; Location
                 </button>
               </li>
               <li>
@@ -96,7 +79,7 @@ export default function Footer({
                   onClick={() => handleNav('admin')}
                   className="hover:text-white transition flex items-center gap-1.5 text-purple-300 font-bold"
                 >
-                  <i className="fa-solid fa-shield-halved text-purple-400"></i> Staff & Admin Portal
+                  <i className="fa-solid fa-shield-halved text-purple-400"></i> Staff &amp; Admin Portal
                 </button>
               </li>
             </ul>

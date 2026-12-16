@@ -5,20 +5,15 @@ import BrandLogo from './BrandLogo';
 export default function Header({
   activePage = 'home',
   onNavigate,
-  onBookClick,
-  cartCount = 0,
-  onOpenCart
+  onBookClick
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Pure patient navigation items (no admin in public navbar)
+  // Active navigation items: Clinic and Diagnostic Service only
   const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'doctors', label: 'Doctors' },
-    { id: 'store', label: 'Medicine Store', highlight: true },
-    { id: 'logistics', label: 'Track Order' },
-    { id: 'diagnostics', label: 'Lab Tests' },
-    { id: 'services', label: 'Services' },
+    { id: 'home', label: 'Clinic Home' },
+    { id: 'doctors', label: 'Doctors OPD' },
+    { id: 'diagnostics', label: 'Diagnostic Service', highlight: true },
     { id: 'contact', label: 'Contact' }
   ];
 
@@ -40,7 +35,7 @@ export default function Header({
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <span className="hidden md:inline text-[11px] text-purple-200">
-            Instant UPI & Cards Accepted
+            Clinic OPD &amp; Diagnostic Service Open Daily
           </span>
           <a
             href={`tel:${clinicInfo.phone}`}
@@ -85,46 +80,18 @@ export default function Header({
 
         {/* Actions Desktop */}
         <div className="hidden lg:flex items-center gap-2 shrink-0">
-          {/* Basket */}
-          <button
-            onClick={onOpenCart}
-            className="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#2e1a55] text-xs font-bold border border-purple-200 transition"
-          >
-            <i className="fa-solid fa-basket-shopping text-[#0153a2]"></i>
-            <span>Basket</span>
-            {cartCount > 0 && (
-              <span className="bg-[#00a651] text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
-                {cartCount}
-              </span>
-            )}
-          </button>
-
           {/* Book Token */}
           <button
             onClick={() => onBookClick('General Consultation')}
             className="bg-[#00a651] hover:bg-[#008f45] active:scale-95 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-xs shadow-[#00a651]/20 transition flex items-center gap-1.5"
           >
             <i className="fa-solid fa-calendar-check text-[11px]"></i>
-            <span>Book Token</span>
+            <span>Book Token / Test</span>
           </button>
         </div>
 
         {/* Mobile Icons */}
         <div className="flex items-center gap-2 lg:hidden">
-          {/* Cart Icon on Mobile */}
-          <button
-            onClick={onOpenCart}
-            className="relative w-8 h-8 rounded-xl bg-purple-50 text-royal-dark flex items-center justify-center text-xs border border-purple-200"
-            aria-label="Basket"
-          >
-            <i className="fa-solid fa-basket-shopping"></i>
-            {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-royal text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
-                {cartCount}
-              </span>
-            )}
-          </button>
-
           {/* Mobile Menu Hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

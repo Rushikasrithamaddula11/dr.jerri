@@ -37,7 +37,7 @@ export default function ContactPage({ onBookClick, onNavigate }) {
             <a href={`tel:${clinicInfo.phone}`} className="text-xl font-black text-royal font-display hover:underline block">
               {clinicInfo.phone}
             </a>
-            <p className="text-xs text-slate-500 mt-1">Direct OPD Token Booking & Medicine Dispatch</p>
+            <p className="text-xs text-slate-500 mt-1">Direct OPD Token Booking &amp; Diagnostic Test Scheduling</p>
           </div>
 
           <div className="bg-white rounded-3xl p-6 border border-purple-200 shadow-md">
@@ -46,14 +46,14 @@ export default function ContactPage({ onBookClick, onNavigate }) {
             </div>
             <h4 className="font-bold text-sm text-slate-500 uppercase tracking-wider mb-1">WhatsApp Desk</h4>
             <a
-              href={`https://wa.me/${clinicInfo.whatsapp}?text=Hello%20Dr.%20Jerri%20Poly%20Clinic`}
+              href={`https://wa.me/${clinicInfo.whatsapp}?text=Hello%20Dr.%20Jerri%20Speciality%20Clinic%20and%20Diagnostics`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xl font-black text-royal font-display hover:underline block"
             >
               +91 {clinicInfo.phone}
             </a>
-            <p className="text-xs text-slate-500 mt-1">Prescription Upload & Report Delivery</p>
+            <p className="text-xs text-slate-500 mt-1">Clinic Token &amp; Diagnostic Report Delivery</p>
           </div>
 
           <div className="bg-white rounded-3xl p-6 border border-purple-200 shadow-md">

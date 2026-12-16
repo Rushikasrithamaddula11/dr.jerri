@@ -1,7 +1,7 @@
 import React from 'react';
 import { diagnosticsPackages, clinicInfo } from '../data/clinicData';
 
-export default function DiagnosticsSection({ onBookDiagnostics }) {
+export default function DiagnosticsSection({ onBookDiagnostics, onNavigate }) {
   return (
     <section id="diagnostics-section" className="py-10 md:py-14 bg-slate-50 border-b border-purple-100">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
@@ -10,12 +10,21 @@ export default function DiagnosticsSection({ onBookDiagnostics }) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
           <div>
             <h2 className="text-xl sm:text-3xl font-black text-royal-dark font-display tracking-tight">
-              Diagnostics Lab & Scans
+              Diagnostic Service — Lab &amp; Scans
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Certified automated blood tests & ultrasound scans with same-day reports on WhatsApp.
+              Certified automated blood tests &amp; ultrasound scans with same-day reports on WhatsApp.
             </p>
           </div>
+          {onNavigate && (
+            <button
+              onClick={() => onNavigate('diagnostics')}
+              className="text-xs font-bold text-royal hover:underline flex items-center gap-1 self-start sm:self-auto"
+            >
+              <span>View All Diagnostic Tests</span>
+              <i className="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
+          )}
         </div>
 
         {/* 4 Clean Packages Cards */}

@@ -2,35 +2,24 @@ import React, { useState, useMemo, useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import MobileBottomBar from './components/MobileBottomBar';
-import MedicineCartDrawer from './components/MedicineCartDrawer';
-import LogisticsTrackerModal from './components/LogisticsTrackerModal';
 import BookingModal from './components/BookingModal';
-import PharmacyOrderModal from './components/PharmacyOrderModal';
 import FlyerModal from './components/FlyerModal';
-import ServiceDetailModal from './components/ServiceDetailModal';
 
-// Dedicated Separate Pages
+// Dedicated Separate Pages (Active: Clinic & Diagnostic Service)
 import HomePage from './pages/HomePage';
-import PharmacyStorePage from './pages/PharmacyStorePage';
-import LogisticsPage from './pages/LogisticsPage';
 import DoctorsPage from './pages/DoctorsPage';
 import DiagnosticsPage from './pages/DiagnosticsPage';
-import ServicesPage from './pages/ServicesPage';
 import ContactPage from './pages/ContactPage';
 import AdminPortalPage from './pages/AdminPortalPage';
 
 import { doctors, clinicalServices } from './data/clinicData';
-import { medicinesList } from './data/medicinesData';
 
 export default function App() {
-  // Page routing helper: 'home' | 'store' | 'logistics' | 'doctors' | 'diagnostics' | 'services' | 'contact' | 'admin'
+  // Page routing helper: only 'home' | 'doctors' | 'diagnostics' | 'contact' | 'admin' are active
   const getPageFromHash = () => {
     const hash = window.location.hash.replace('#/', '').replace('#', '').trim().toLowerCase();
-    if (['store', 'pharmacy'].includes(hash)) return 'store';
-    if (['logistics', 'track'].includes(hash)) return 'logistics';
     if (['doctors'].includes(hash)) return 'doctors';
     if (['diagnostics', 'scans'].includes(hash)) return 'diagnostics';
-    if (['services', 'procedures'].includes(hash)) return 'services';
     if (['contact', 'location'].includes(hash)) return 'contact';
     if (['admin', 'dashboard', 'portal'].includes(hash)) return 'admin';
     return 'home';
@@ -48,8 +37,10 @@ export default function App() {
   }, []);
 
   const handleNavigate = (page) => {
-    setCurrentPage(page);
-    window.location.hash = page === 'home' ? '' : `#/${page}`;
+    const allowedPages = ['home', 'doctors', 'diagnostics', 'contact', 'admin'];
+    const targetPage = allowedPages.includes(page) ? page : 'home';
+    setCurrentPage(targetPage);
+    window.location.hash = targetPage === 'home' ? '' : `#/${targetPage}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -264,52 +255,25 @@ export default function App() {
         activePage={currentPage}
         onNavigate={handleNavigate}
         onBookClick={handleOpenBooking}
-        cartCount={cartCount}
-        onOpenCart={() => setCartDrawerOpen(true)}
       />
 
-      {/* Dynamic Dedicated Separate Pages */}
+      {/* Dynamic Dedicated Separate Pages (Only Clinic & Diagnostic Service Active) */}
       <main className="flex-1">
         {/* PAGE 1: CLINIC HOME */}
         {currentPage === 'home' && (
           <HomePage
             onBookClick={handleOpenBooking}
-            onPharmacyClick={handleOpenPharmacy}
             onDiagnosticsClick={handleOpenDiagnostics}
             onViewFlyer={handleViewFlyer}
-            onSelectService={handleSelectService}
             onNavigate={handleNavigate}
-            onAddToCart={handleAddToCart}
             filteredDoctors={filteredDoctors}
-            filteredServices={filteredServices}
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
             onScrollToDoctor={handleScrollToDoctor}
           />
         )}
 
-        {/* PAGE 2: MEDICINE STORE */}
-        {currentPage === 'store' && (
-          <PharmacyStorePage
-            medicines={allMedicines}
-            cart={cart}
-            onAddToCart={handleAddToCart}
-            onUpdateQty={handleUpdateQty}
-            onOpenCart={() => setCartDrawerOpen(true)}
-            onOpenTracker={() => handleNavigate('logistics')}
-            onOpenPharmacyModal={handleOpenPharmacy}
-            onNavigate={handleNavigate}
-          />
-        )}
-
-        {/* PAGE 3: REALTIME LOGISTICS TRACKER */}
-        {currentPage === 'logistics' && (
-          <LogisticsPage
-            onNavigate={handleNavigate}
-          />
-        )}
-
-        {/* PAGE 4: SPECIALIST DOCTORS OPD */}
+        {/* PAGE 2: SPECIALIST DOCTORS OPD (CLINIC) */}
         {currentPage === 'doctors' && (
           <DoctorsPage
             onBookClick={handleOpenBooking}
@@ -318,7 +282,7 @@ export default function App() {
           />
         )}
 
-        {/* PAGE 5: DIAGNOSTICS & SCANS */}
+        {/* PAGE 3: DIAGNOSTIC SERVICE & SCANS */}
         {currentPage === 'diagnostics' && (
           <DiagnosticsPage
             onBookDiagnostics={handleOpenDiagnostics}
@@ -326,15 +290,7 @@ export default function App() {
           />
         )}
 
-        {/* PAGE 6: CLINICAL SERVICES & PROCEDURES */}
-        {currentPage === 'services' && (
-          <ServicesPage
-            onSelectService={handleSelectService}
-            onBookService={handleOpenBooking}
-          />
-        )}
-
-        {/* PAGE 7: CONTACT & MAP */}
+        {/* PAGE 4: CONTACT & MAP (CLINIC) */}
         {currentPage === 'contact' && (
           <ContactPage
             onBookClick={handleOpenBooking}
@@ -342,7 +298,7 @@ export default function App() {
           />
         )}
 
-        {/* PAGE 8: DEDICATED STAFF & ADMIN PORTAL */}
+        {/* PAGE 5: DEDICATED STAFF & ADMIN PORTAL */}
         {currentPage === 'admin' && (
           <AdminPortalPage
             onNavigate={handleNavigate}
@@ -358,7 +314,6 @@ export default function App() {
       <Footer
         onBookClick={handleOpenBooking}
         onNavigate={handleNavigate}
-        onOpenCart={() => setCartDrawerOpen(true)}
       />
 
       {/* Universal Mobile Bottom Bar */}
@@ -366,40 +321,13 @@ export default function App() {
         activePage={currentPage}
         onNavigate={handleNavigate}
         onBookClick={handleOpenBooking}
-        onOpenCart={() => setCartDrawerOpen(true)}
-        cartCount={cartCount}
       />
 
-      {/* Shopping Cart & UPI Payment Gateway Drawer */}
-      <MedicineCartDrawer
-        isOpen={cartDrawerOpen}
-        onClose={() => setCartDrawerOpen(false)}
-        cart={cart}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveFromCart}
-        onClearCart={handleClearCart}
-        onOrderSuccess={handleOrderSuccess}
-        onNavigate={handleNavigate}
-      />
-
-      {/* Realtime Logistics Tracker Modal */}
-      <LogisticsTrackerModal
-        isOpen={trackerModalOpen}
-        onClose={() => setTrackerModalOpen(false)}
-        activeOrder={activeOrder}
-      />
-
-      {/* Doctor Token Booking Modal */}
+      {/* Doctor & Diagnostics Booking Modal */}
       <BookingModal
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
         preselectedService={preselectedService}
-      />
-
-      {/* WhatsApp Prescription Order Modal */}
-      <PharmacyOrderModal
-        isOpen={pharmacyModalOpen}
-        onClose={() => setPharmacyModalOpen(false)}
       />
 
       {/* Doctor Flyer Preview Modal */}
@@ -407,14 +335,6 @@ export default function App() {
         isOpen={flyerModalOpen}
         onClose={() => setFlyerModalOpen(false)}
         flyerData={flyerData}
-      />
-
-      {/* Service Detail Modal */}
-      <ServiceDetailModal
-        isOpen={serviceDetailModalOpen}
-        onClose={() => setServiceDetailModalOpen(false)}
-        service={selectedService}
-        onBookService={handleOpenBooking}
       />
 
     </div>

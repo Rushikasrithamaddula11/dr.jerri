@@ -3,9 +3,7 @@ import React from 'react';
 export default function MobileBottomBar({
   activePage = 'home',
   onNavigate,
-  onBookClick,
-  onOpenCart,
-  cartCount = 0
+  onBookClick
 }) {
   return (
     <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-purple-200 shadow-[0_-4px_20px_rgba(58,32,129,0.12)] pt-1.5 pb-2 px-2 flex items-center justify-around gap-1">
@@ -20,36 +18,7 @@ export default function MobileBottomBar({
         }`}
       >
         <i className="fa-solid fa-house text-sm mb-0.5"></i>
-        <span className="text-[10px]">Home</span>
-      </button>
-
-      {/* Online Medicine Store */}
-      <button
-        onClick={() => onNavigate('store')}
-        className={`flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition relative ${
-          activePage === 'store'
-            ? 'text-royal font-black bg-purple-50'
-            : 'text-slate-600 hover:text-royal'
-        }`}
-      >
-        <i className="fa-solid fa-store text-sm mb-0.5"></i>
-        <span className="text-[10px]">Store</span>
-        {cartCount > 0 && (
-          <span className="absolute top-0 right-2 w-2 h-2 rounded-full bg-[#00a651]"></span>
-        )}
-      </button>
-
-      {/* Live Logistics */}
-      <button
-        onClick={() => onNavigate('logistics')}
-        className={`flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition ${
-          activePage === 'logistics'
-            ? 'text-royal font-black bg-purple-50'
-            : 'text-slate-600 hover:text-royal'
-        }`}
-      >
-        <i className="fa-solid fa-truck-fast text-sm mb-0.5"></i>
-        <span className="text-[10px]">Logistics</span>
+        <span className="text-[10px]">Clinic</span>
       </button>
 
       {/* Specialist Doctors */}
@@ -63,6 +32,32 @@ export default function MobileBottomBar({
       >
         <i className="fa-solid fa-user-doctor text-sm mb-0.5"></i>
         <span className="text-[10px]">Doctors</span>
+      </button>
+
+      {/* Diagnostic Service */}
+      <button
+        onClick={() => onNavigate('diagnostics')}
+        className={`flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition ${
+          activePage === 'diagnostics'
+            ? 'text-royal font-black bg-purple-50'
+            : 'text-slate-600 hover:text-royal'
+        }`}
+      >
+        <i className="fa-solid fa-microscope text-sm mb-0.5"></i>
+        <span className="text-[10px]">Diagnostics</span>
+      </button>
+
+      {/* Contact */}
+      <button
+        onClick={() => onNavigate('contact')}
+        className={`flex-1 flex flex-col items-center justify-center py-1 rounded-xl transition ${
+          activePage === 'contact'
+            ? 'text-royal font-black bg-purple-50'
+            : 'text-slate-600 hover:text-royal'
+        }`}
+      >
+        <i className="fa-solid fa-location-dot text-sm mb-0.5"></i>
+        <span className="text-[10px]">Contact</span>
       </button>
 
       {/* Book Token Primary Button */}

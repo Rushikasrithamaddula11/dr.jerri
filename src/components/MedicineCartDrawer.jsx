@@ -531,7 +531,7 @@ export default function MedicineCartDrawer({
                 </div>
                 <input
                   type="text"
-                  placeholder="Doctor's name or prescription note (e.g. Dr. Harika / Dr. Supriya)"
+                  placeholder="Doctor's name or prescription note (e.g. Dr. Ayesha Tahseen / Dr. Supriya)"
                   value={formData.prescriptionNote}
                   onChange={(e) => setFormData({ ...formData, prescriptionNote: e.target.value })}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal bg-purple-50/50"

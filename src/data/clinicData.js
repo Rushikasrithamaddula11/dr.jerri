@@ -3,7 +3,7 @@ export const clinicInfo = {
   fullName: "Dr. Jerri Speciality Clinic and Diagnostics",
   shortName: "Dr. Jerri Speciality Clinic",
   tagline: "Your Health Our Priority",
-  subtagline: "Multi-Speciality Care, Advanced Diagnostics, In-House Pharmacy & Fast Delivery",
+  subtagline: "Speciality Clinic & Advanced Diagnostic Service",
   address: "@ ECIL South Kamala Nagar, Secunderabad / Hyderabad - 500062",
   phone: "9533551700",
   secondaryPhone: "9533551700",
@@ -11,23 +11,23 @@ export const clinicInfo = {
   upiId: "Jpkprasanth-2@ybl",
   upiHandle: "Jpkprasanth-2",
   whatsapp: "919533551700",
-  emergencyNote: "Walk-ins Welcome Daily for Saline, Injections, Blood Tests, Scanning, First Aid & Medicine Delivery",
-  teluguNotice: "మా వద్ద డాక్టర్ సంప్రదింపులు, సలైన్, ఇంజెక్షన్లు, అధునాతన డయాగ్నస్టిక్స్ (బ్లడ్ టెస్టులు, స్కానింగ్) మరియు 24/7 మెడిసిన్ డెలివరీ అందుబాటులో కలవు."
+  emergencyNote: "Speciality Clinic OPD & Diagnostic Lab Open Daily @ ECIL South Kamala Nagar",
+  teluguNotice: "మా వద్ద డాక్టర్ సంప్రదింపులు మరియు అధునాతన డయాగ్నస్టిక్స్ (బ్లడ్ టెస్టులు, స్కానింగ్) అందుబాటులో కలవు."
 };
 
 export const doctors = [
   {
-    id: "dr-harika",
-    name: "Dr. Harika",
+    id: "dr-ayesha-tahseen",
+    name: "Dr. Ayesha Tahseen",
     qualifications: "MBBS",
     specialty: "General Physician",
     category: "general",
     categoryLabel: "General Medicine",
     subtitle: "Compassionate care for a healthier tomorrow",
-    timings: "9:00 AM to 4:00 PM",
+    timings: "9:00 AM to 7:00 PM",
     availability: "Daily (Mon - Sun)",
-    photo: "/images/dr_harika.jpg",
-    flyer: "/images/dr_harika_flyer.png",
+    photo: "/images/dr_ayesha.svg",
+    flyer: null,
     accentColor: "royal",
     treatments: [
       "Fever & Viral Infections",
@@ -36,7 +36,7 @@ export const doctors = [
       "Diabetes & Hypertension Care",
       "General Health Check-ups & Prevention"
     ],
-    keywords: "harika general physician fever infection cold cough diabetes bp gastric stomach vomiting weakness checkup"
+    keywords: "ayesha tahseen general physician fever infection cold cough diabetes bp gastric stomach vomiting weakness checkup"
   },
   {
     id: "dr-supriya",
@@ -308,14 +308,14 @@ export const reviews = [
     location: "South Kamala Nagar, ECIL",
     rating: 5,
     date: "2 days ago",
-    comment: "Came in for emergency fever and saline IV drip. Excellent care by Dr. Harika and nursing staff. Plus ordered medicines online with instant online payment and had them delivered to my doorstep in 40 minutes!"
+    comment: "Came in for viral fever consultation and diagnostic blood tests. Excellent care by Dr. Ayesha Tahseen and the diagnostics team, with fast same-day WhatsApp reports!"
   },
   {
     name: "Pravallika K.",
     location: "ECIL Cross Roads",
     rating: 5,
     date: "1 week ago",
-    comment: "Dr. Supriya's Maternity & Prenatal Checkup is truly exceptional. Very compassionate doctor, thorough explanation of scans, and genuine pregnancy supplements delivered right to my home."
+    comment: "Dr. Supriya's Maternity & Prenatal Checkup is truly exceptional. Very compassionate doctor and thorough explanation of scans."
   },
   {
     name: "Srinivas Rao",
@@ -335,24 +335,20 @@ export const reviews = [
 
 export const faqs = [
   {
-    question: "Do you have an in-house Pharmacy and Diagnostics lab?",
-    answer: "Yes! Dr. Jerri Speciality Clinic and Diagnostics has a complete in-house Pharmacy and Diagnostics facility. You can consult our specialist doctors, get blood tests/scans done, and collect or order all prescribed medicines online with instant UPI payment and doorstep delivery."
+    question: "Which services are currently active at Dr. Jerri Clinic?",
+    answer: "Currently, our Clinic OPD consultations with specialist doctors and our full Diagnostic Service (Blood Tests, Pathology & Ultrasound Scans) are active daily. Our Medicines & Pharmacy store pricing is currently being finalized and will open soon."
   },
   {
-    question: "How does the Online Medicine Store & UPI Payment work?",
-    answer: "You can browse our medicine catalog, add prescribed or OTC medicines to your cart, and pay instantly via UPI QR code or your installed UPI apps (PhonePe, Google Pay, Paytm, BHIM). You will receive an immediate order confirmation and live logistics tracking link."
+    question: "What are Dr. Ayesha Tahseen's consultation timings?",
+    answer: "Dr. Ayesha Tahseen (General Physician, MBBS) is available daily from 9:00 AM to 7:00 PM for fever, infections, diabetes, blood pressure, and general health check-ups."
   },
   {
-    question: "How can I track my medicine order in real-time?",
-    answer: "Once your order is confirmed, our Realtime Logistics Tracker displays the live progress step-by-step: Pharmacist Verification -> Order Packing -> Delivery Rider Dispatch -> Live Transit -> Doorstep Arrival with rider contact details."
+    question: "Do I need an appointment for Diagnostic Blood Tests & Scans?",
+    answer: "You can walk in directly to Dr. Jerri Speciality Clinic and Diagnostics during working hours for blood tests, urine tests, and lab sample collection, or book a slot online via WhatsApp."
   },
   {
     question: "Do I need an appointment for Maternity & Prenatal Checkup with Dr. Supriya?",
-    answer: "Dr. Supriya's Gynecology & Maternity OPD runs daily from 1:00 PM to 3:00 PM. We recommend booking an OPD token online or walking in early for prenatal consultations, high-risk pregnancy guidance, and ultrasound scans."
-  },
-  {
-    question: "Do I need an appointment for Saline, Injections, or Blood Tests?",
-    answer: "No prior appointment is needed! You can walk in directly to Dr. Jerri Speciality Clinic and Diagnostics during working hours for Saline IV infusion, doctor-prescribed injections, dressing, and lab sample collection."
+    answer: "Dr. Supriya's Gynecology & Maternity OPD runs daily from 1:00 PM to 3:00 PM. We recommend booking an OPD token online or walking in early for prenatal consultations and ultrasound scans."
   },
   {
     question: "Where exactly is the clinic located?",

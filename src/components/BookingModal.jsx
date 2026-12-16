@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { clinicInfo } from '../data/clinicData';
 
 export default function BookingModal({ isOpen, onClose, preselectedService }) {
-  const [service, setService] = useState('Dr. Harika (MBBS - General Physician [9 AM - 4 PM])');
+  const [service, setService] = useState('Dr. Ayesha Tahseen (MBBS - General Physician [9 AM - 7 PM])');
   const [date, setDate] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -73,25 +73,19 @@ export default function BookingModal({ isOpen, onClose, preselectedService }) {
               required
               className="w-full bg-purple-50/50 border border-purple-200 rounded-xl p-3 text-xs font-semibold text-royal-dark focus:outline-none focus:border-royal focus:bg-white"
             >
-              <optgroup label="Specialist Doctors OPD">
-                <option value="Dr. Harika (MBBS - General Physician [9 AM - 4 PM])">Dr. Harika (MBBS - General Physician [9 AM - 4 PM])</option>
+              <optgroup label="Specialist Doctors OPD (Clinic)">
+                <option value="Dr. Ayesha Tahseen (MBBS - General Physician [9 AM - 7 PM])">Dr. Ayesha Tahseen (MBBS - General Physician [9 AM - 7 PM])</option>
                 <option value="Dr. Supriya (MBBS, DGO - Gynecologist [1 PM - 3 PM] - Recommended: Maternity & Prenatal Checkup)">⭐ Dr. Supriya (MBBS, DGO - Gynecologist [1 PM - 3 PM] - Maternity & Prenatal Recommended)</option>
                 <option value="Dr. Subash Reddy (MD - Dermatologist [6 PM - 6:30 PM])">Dr. Subash Reddy (MD - Dermatologist [6 PM - 6:30 PM])</option>
                 <option value="Dr C Rama Krishna (MBBS, DCH - Pediatrician [7 PM - 9 PM])">Dr C Rama Krishna (MBBS, DCH - Pediatrician [7 PM - 9 PM])</option>
                 <option value="Dr. Srilekha (MBBS - General & Mother-Child [9 PM - 10 PM])">Dr. Srilekha (MBBS - General & Mother-Child [9 PM - 10 PM])</option>
               </optgroup>
-              <optgroup label="Diagnostics & Scanning">
+              <optgroup label="Diagnostic Service (Lab Tests & Scanning)">
                 <option value="Diagnostics - Complete Fever Profile">Diagnostics - Complete Fever Profile</option>
                 <option value="Diagnostics - Diabetes & Blood Sugar Care">Diagnostics - Diabetes & Blood Sugar Care</option>
                 <option value="Diagnostics - Maternity & Prenatal Checkup & Ultrasound Scan">⭐ Diagnostics - Maternity & Prenatal Checkup & Ultrasound Scan (Recommended)</option>
                 <option value="Diagnostics - Executive Master Health Checkup">Diagnostics - Executive Master Health Checkup</option>
                 <option value="Diagnostics - Routine Blood Tests (CBC, Thyroid, LFT, KFT)">Diagnostics - Routine Blood Tests (CBC, Thyroid, LFT, KFT)</option>
-              </optgroup>
-              <optgroup label="Walk-in Clinical Procedures">
-                <option value="Saline / IV Fluid Therapy (Immediate / Walk-in)">Saline / IV Fluid Therapy (Immediate Walk-in)</option>
-                <option value="Injections & Vaccinations">Injections & Vaccinations</option>
-                <option value="First Aid & Minor Wound Care">First Aid & Minor Wound Dressing</option>
-                <option value="Nebulization Breathing Care">Nebulization Breathing Care</option>
               </optgroup>
             </select>
           </div>

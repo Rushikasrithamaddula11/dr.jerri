@@ -11,7 +11,6 @@ export default function MedicineCartDrawer({
   onRemoveItem,
   onClearCart,
   onOrderSuccess,
-  currentUser,
   onNavigate
 }) {
   if (!isOpen) return null;
@@ -21,27 +20,15 @@ export default function MedicineCartDrawer({
 
   // Customer Delivery Info
   const [formData, setFormData] = useState({
-    name: currentUser?.name || '',
-    phone: currentUser?.phone || '',
-    address: currentUser?.area ? `${currentUser.area}` : '',
+    name: '',
+    phone: '',
+    address: '',
     landmark: '',
-    area: currentUser?.area || 'ECIL South Kamala Nagar',
+    area: 'ECIL South Kamala Nagar',
     deliveryMode: 'express', // express | standard | pickup
     prescriptionFile: null,
     prescriptionNote: 'Doctor Consultation @ Dr. Jerri'
   });
-
-  // Sync user profile when currentUser changes
-  useEffect(() => {
-    if (currentUser) {
-      setFormData((prev) => ({
-        ...prev,
-        name: prev.name || currentUser.name || '',
-        phone: prev.phone || currentUser.phone || '',
-        area: prev.area || currentUser.area || 'ECIL South Kamala Nagar'
-      }));
-    }
-  }, [currentUser]);
 
   // Payment Options
   const [paymentMethod, setPaymentMethod] = useState('upi'); // upi | cod | clinic

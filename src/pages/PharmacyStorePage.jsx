@@ -9,9 +9,7 @@ export default function PharmacyStorePage({
   onUpdateQty,
   onOpenCart,
   onOpenPharmacyModal,
-  onNavigate,
-  currentUser,
-  onLoginSuccess
+  onNavigate
 }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');

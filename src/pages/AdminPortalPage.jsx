@@ -4,41 +4,12 @@ import { medicineCategories, medicinesList } from '../data/medicinesData';
 import { broadcastRealtimeEvent, subscribeToRealtimeEvents } from '../utils/realtimeSync';
 
 export default function AdminPortalPage({
-  currentUser,
-  onLogout,
   onNavigate,
-  onLoginSuccess,
   customMedicines,
   onAddMedicine,
   onDeleteMedicine,
   onToggleMedicineStock
 }) {
-  // If not logged in as admin, show clean lock / authorization screen
-  const isAdmin = currentUser && currentUser.role === 'admin';
-
-  // Admin login states
-  const [adminUsername, setAdminUsername] = useState('admin');
-  const [adminPassword, setAdminPassword] = useState('drjerri@2026');
-  const [adminAuthError, setAdminAuthError] = useState('');
-
-  const handleAdminAuthSubmit = (e) => {
-    e.preventDefault();
-    setAdminAuthError('');
-    if (adminUsername.trim().toLowerCase() === 'admin' && adminPassword.trim() === 'drjerri@2026') {
-      const adminObj = {
-        name: 'Dr. Jerri Admin Desk',
-        username: 'admin',
-        role: 'admin',
-        phone: '9533551700'
-      };
-      localStorage.setItem('drjerri_auth', JSON.stringify(adminObj));
-      if (onLoginSuccess) {
-        onLoginSuccess(adminObj);
-      }
-    } else {
-      setAdminAuthError('Invalid credentials. Use username: admin and password: drjerri@2026');
-    }
-  };
 
   // Active Admin Tabs: 'dashboard' | 'medicines' | 'payments' | 'logistics' | 'users'
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -291,85 +262,6 @@ export default function AdminPortalPage({
     broadcastRealtimeEvent('STEP_UPDATED', { orderId, nextStep });
   };
 
-  // If NOT authorized as admin, display clean login prompt
-  if (!isAdmin) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-purple-200 shadow-xl text-center space-y-4">
-          <div className="flex justify-center">
-            <img
-              src="/drjerri-emblem.png"
-              alt="Dr. Jerri Emblem"
-              className="w-16 h-16 object-contain drop-shadow-sm"
-            />
-          </div>
-          <div>
-            <span className="text-xs font-bold text-[#0153a2] bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wider border border-blue-200">
-              Staff Authorization Required
-            </span>
-            <h2 className="text-xl sm:text-2xl font-black text-[#2e1a55] font-display mt-2 uppercase">
-              DR. JERRI SPECIALITY CLINIC AND DIAGNOSTICS
-            </h2>
-            <p className="text-xs font-bold text-slate-500">Admin Desk & Management Portal</p>
-            <p className="text-xs text-slate-600 mt-1">
-              Internal clinic management: stock inventory, verify payments, assign riders, and view patient database.
-            </p>
-          </div>
-
-          {adminAuthError && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl font-bold">
-              {adminAuthError}
-            </div>
-          )}
-
-          <form onSubmit={handleAdminAuthSubmit} className="space-y-3 text-xs text-left">
-            <div>
-              <label className="block font-bold text-slate-700 mb-1">Admin Username</label>
-              <input
-                type="text"
-                required
-                value={adminUsername}
-                onChange={(e) => setAdminUsername(e.target.value)}
-                placeholder="admin"
-                className="w-full px-3 py-2 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal bg-purple-50/30 text-xs font-mono font-bold"
-              />
-            </div>
-
-            <div>
-              <label className="block font-bold text-slate-700 mb-1">Admin Password</label>
-              <input
-                type="password"
-                required
-                value={adminPassword}
-                onChange={(e) => setAdminPassword(e.target.value)}
-                placeholder="drjerri@2026"
-                className="w-full px-3 py-2 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal bg-purple-50/30 text-xs font-mono font-bold"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full bg-[#0153a2] hover:bg-[#013e79] active:scale-95 text-white font-black py-3 rounded-xl text-xs sm:text-sm transition shadow-md shadow-[#0153a2]/30 flex items-center justify-center gap-2 mt-2"
-            >
-              <i className="fa-solid fa-lock text-xs"></i>
-              <span>Sign In as Admin</span>
-            </button>
-          </form>
-
-          <div className="pt-2 border-t border-purple-100">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="text-slate-400 hover:text-[#0153a2] font-bold text-xs block mx-auto pt-1"
-            >
-              ← Return to Clinic Home
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="bg-slate-50 min-h-screen pb-20">
       
@@ -392,7 +284,7 @@ export default function AdminPortalPage({
                 </span>
               </div>
               <p className="text-[10px] text-purple-200">
-                Logged in as: <strong>{currentUser.name}</strong>
+                Admin Desk & Clinic Management Portal
               </p>
             </div>
           </div>
@@ -404,14 +296,6 @@ export default function AdminPortalPage({
             >
               <i className="fa-solid fa-house text-[10px]"></i>
               <span className="hidden sm:inline">View Website</span>
-            </button>
-
-            <button
-              onClick={onLogout}
-              className="bg-rose-600/80 hover:bg-rose-600 text-white font-bold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5"
-            >
-              <i className="fa-solid fa-arrow-right-from-bracket text-[10px]"></i>
-              <span>Logout</span>
             </button>
           </div>
         </div>

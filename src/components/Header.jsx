@@ -7,9 +7,7 @@ export default function Header({
   onNavigate,
   onBookClick,
   cartCount = 0,
-  onOpenCart,
-  currentUser,
-  onLogout
+  onOpenCart
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -87,40 +85,6 @@ export default function Header({
 
         {/* Actions Desktop */}
         <div className="hidden lg:flex items-center gap-2 shrink-0">
-          
-          {/* If Logged in as Admin, show Admin Badge */}
-          {currentUser?.role === 'admin' && (
-            <button
-              onClick={() => handleNavClick('admin')}
-              className={`text-xs font-extrabold px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${
-                activePage === 'admin'
-                  ? 'bg-purple-900 text-white'
-                  : 'bg-purple-100 text-purple-900 hover:bg-purple-200'
-              }`}
-            >
-              <i className="fa-solid fa-shield-halved"></i>
-              <span>Admin Portal</span>
-            </button>
-          )}
-
-          {/* Logged In Patient Badge & Logout */}
-          {currentUser && currentUser.role !== 'admin' && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-xs">
-              <i className="fa-solid fa-circle-user text-royal"></i>
-              <span className="font-bold text-slate-800 max-w-[110px] truncate">
-                {currentUser.name || currentUser.phone || 'Patient'}
-              </span>
-              <button
-                type="button"
-                onClick={onLogout}
-                title="Log Out"
-                className="text-slate-400 hover:text-rose-600 transition ml-1"
-              >
-                <i className="fa-solid fa-arrow-right-from-bracket"></i>
-              </button>
-            </div>
-          )}
-
           {/* Basket */}
           <button
             onClick={onOpenCart}
@@ -189,38 +153,6 @@ export default function Header({
               <span>{item.label}</span>
             </button>
           ))}
-
-          {/* Admin link only for logged in admin */}
-          {currentUser?.role === 'admin' && (
-            <button
-              onClick={() => handleNavClick('admin')}
-              className="w-full text-left py-2 px-3 rounded-xl transition flex items-center justify-between bg-purple-50 text-purple-900 font-bold"
-            >
-              <span>Admin Portal</span>
-              <span className="text-[10px] bg-purple-200 px-2 py-0.5 rounded-full">Staff</span>
-            </button>
-          )}
-
-          {/* Patient Account Pill & Logout Mobile */}
-          {currentUser && currentUser.role !== 'admin' && (
-            <div className="py-2.5 px-3 rounded-xl bg-purple-50 text-slate-800 text-xs flex items-center justify-between border border-purple-200 mt-2">
-              <div className="flex items-center gap-2 truncate">
-                <i className="fa-solid fa-circle-user text-royal text-sm"></i>
-                <span className="font-bold truncate">{currentUser.name || currentUser.phone || 'Patient'}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onLogout();
-                }}
-                className="text-rose-600 font-bold hover:underline text-xs flex items-center gap-1"
-              >
-                <i className="fa-solid fa-arrow-right-from-bracket text-[10px]"></i>
-                <span>Logout</span>
-              </button>
-            </div>
-          )}
 
           <div className="pt-2 flex gap-2">
             <a

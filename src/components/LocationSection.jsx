@@ -37,7 +37,7 @@ export default function LocationSection() {
                   <i className="fa-solid fa-phone"></i>
                 </div>
                 <div>
-                  <h4 className="font-bold text-royal-dark">Call Helpline & Pharmacy Desk</h4>
+                  <h4 className="font-bold text-royal-dark">Call Clinic &amp; Diagnostic Helpline</h4>
                   <a href={`tel:${clinicInfo.phone}`} className="text-royal font-black text-sm hover:underline">
                     {clinicInfo.phone}
                   </a>
@@ -50,7 +50,7 @@ export default function LocationSection() {
                 </div>
                 <div>
                   <h4 className="font-bold text-royal-dark">Working Hours</h4>
-                  <p className="text-slate-600 text-xs">Open Daily: 9:00 AM – 10:00 PM (Emergency & Pharmacy 24/7 Support)</p>
+                  <p className="text-slate-600 text-xs">Open Daily: 9:00 AM – 10:00 PM (Clinic OPD &amp; Diagnostic Service)</p>
                 </div>
               </div>
             </div>

@@ -6,11 +6,10 @@
     </linearGradient>
   </defs>
   <rect width="200" height="240" rx="20" fill="url(#bg)"/>
-  <circle cx="100" cy="86" r="36" fill="#ffffff" fill-opacity="0.18"/>
-  <circle cx="100" cy="82" r="24" fill="#ffffff"/>
-  <path d="M52 178 C52 140 148 140 148 178 L148 210 L52 210 Z" fill="#ffffff" fill-opacity="0.92"/>
-  <circle cx="100" cy="24" r="10" fill="#00a651"/>
-  <rect x="97" y="18" width="6" height="12" rx="1" fill="#ffffff"/>
-  <rect x="94" y="21" width="12" height="6" rx="1" fill="#ffffff"/>
-  <text x="100" y="196" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#2e1a55" text-anchor="middle">DR. AYESHA</text>
+  <circle cx="100" cy="92" r="40" fill="#ffffff" fill-opacity="0.16"/>
+  <circle cx="100" cy="88" r="25" fill="#ffffff"/>
+  <path d="M52 192 C52 148 148 148 148 192 L148 220 L52 220 Z" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="100" cy="28" r="12" fill="#00a651"/>
+  <rect x="97" y="21" width="6" height="14" rx="1" fill="#ffffff"/>
+  <rect x="93" y="25" width="14" height="6" rx="1" fill="#ffffff"/>
 </svg>
